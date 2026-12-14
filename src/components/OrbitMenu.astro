@@ -1,0 +1,308 @@
+---
+import { pages } from '../data/pages.js';
+---
+
+<section class="orbit" aria-label="Stellar Loop pages">
+  <div class="stage" id="orbit-stage">
+    <svg class="arcs" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M70 200 C 260 292, 420 300, 545 238" />
+      <path d="M1130 200 C 940 292, 780 300, 655 238" />
+    </svg>
+
+    {pages.map((page, i) => (
+      <a
+        class="planet"
+        href={page.href}
+        data-index={i}
+        data-label={page.label}
+        style={`--s1:${page.splotch[0]};--s2:${page.splotch[1]};--s3:${page.splotch[2]};--p1:${page.photo[0]};--p2:${page.photo[1]};--p3:${page.photo[2]}`}
+        aria-label={i === 0 ? `Go to the ${page.label} page` : `Slide to ${page.label}`}
+      >
+        <span class="splotch" aria-hidden="true"></span>
+        <span class="frame">
+          <span class="photo">
+            {page.image
+              ? <img src={page.image} alt={page.alt} />
+              : <span class="photo-placeholder" role="img" aria-label={page.alt}></span>}
+            <span class="label">{page.label}</span>
+          </span>
+        </span>
+      </a>
+    ))}
+  </div>
+
+  <div class="controls">
+    <button type="button" id="orbit-prev" aria-label="Previous page">← Slide</button>
+    <div class="dots" id="orbit-dots" aria-hidden="true"></div>
+    <button type="button" id="orbit-next" aria-label="Next page">Slide →</button>
+  </div>
+  <p class="hint" id="orbit-hint" aria-live="polite"></p>
+</section>
+
+<style>
+  .orbit { padding: 0.5rem 0 0.5rem; }
+
+  .stage {
+    position: relative;
+    height: min(68svh, 620px);
+    min-height: 380px;
+    touch-action: pan-y;
+  }
+
+  .arcs {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 72%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .arcs path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .planet {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: block;
+    container-type: inline-size;
+    text-decoration: none;
+    transition: transform 0.6s ease, width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .planet:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 50%; }
+
+  /* Blurry abstract color splotch, half opacity, behind the square. */
+  .splotch {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0.55;
+    filter: blur(7px);
+    background:
+      radial-gradient(circle at 32% 30%, var(--s3) 0%, transparent 55%),
+      radial-gradient(circle at 72% 38%, var(--s1) 0%, transparent 60%),
+      radial-gradient(circle at 48% 78%, var(--s2) 0%, transparent 65%),
+      radial-gradient(circle at 50% 50%, var(--s2) 0%, var(--s1) 78%, transparent 100%);
+  }
+
+  /* Square picture, straight and centered in the circle, corners
+     overlapping outside it, with a holographic silver border. */
+  .frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 84%;
+    height: 84%;
+    transform: translate(-50%, -50%);
+    padding: clamp(3px, 1.7cqw, 8px);
+    background: linear-gradient(135deg,
+      #f8fafc 0%, #cbd5e1 18%, #fbcfe8 34%, #a5f3fc 50%,
+      #ddd6fe 66%, #e2e8f0 82%, #f8fafc 100%);
+    background-size: 220% 220%;
+    animation: holo 7s ease-in-out infinite alternate;
+    box-shadow: 0 22px 48px rgba(42, 10, 74, 0.38);
+    transition: opacity 0.5s ease, transform 0.6s ease, filter 0.6s ease;
+  }
+
+  @keyframes holo {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+  }
+
+  .photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+      repeating-radial-gradient(circle at 32% 30%, var(--p1) 0 22px, var(--p2) 22px 44px, var(--p3) 44px 66px);
+  }
+
+  .label {
+    position: absolute;
+    left: clamp(4px, 4.5cqw, 16px);
+    top: clamp(2px, 2.5cqw, 10px);
+    font-family: var(--font-display);
+    font-size: clamp(10px, 9.5cqw, 36px);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  /* Positions: all circles straight across horizontally, same height.
+     The current page is the large circle in the middle; its neighbors
+     are much smaller and far out on either side. */
+  .planet[data-pos="0"] {
+    width: min(56vmin, 520px);
+    height: min(56vmin, 520px);
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    opacity: 1;
+  }
+
+  .planet[data-pos="1"], .planet[data-pos="-1"] {
+    width: clamp(78px, 15vmin, 132px);
+    height: clamp(78px, 15vmin, 132px);
+    z-index: 2;
+    opacity: 0.95;
+  }
+
+  .planet[data-pos="1"] { transform: translate(calc(-50% + min(40vw, 560px)), -50%); }
+  .planet[data-pos="-1"] { transform: translate(calc(-50% - min(40vw, 560px)), -50%); }
+
+  /* Side planets still show their square and title, just slightly
+     more out of focus than the sharp center circle. */
+  .planet[data-pos="1"] .frame,
+  .planet[data-pos="-1"] .frame {
+    opacity: 0.92;
+    filter: blur(1.4px) saturate(0.92);
+  }
+
+  .planet[data-pos="2"] .frame {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+    pointer-events: none;
+  }
+
+  .planet[data-pos="2"] {
+    width: 84px;
+    height: 84px;
+    transform: translate(-50%, -50%) scale(0.6);
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .controls button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.55rem 1.2rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    box-shadow: 0 10px 26px rgba(42, 10, 74, 0.3);
+  }
+
+  .dots { display: flex; gap: 0.45rem; }
+  .dots span {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+  }
+  .dots span.on { background: #fff; }
+
+  .hint {
+    text-align: center;
+    margin: 0.7rem 1rem 0;
+    font-size: 0.88rem;
+    text-shadow: 0 1px 10px rgba(42, 10, 74, 0.6);
+  }
+
+  @media (max-width: 640px) {
+    .stage { height: 58svh; min-height: 340px; }
+    .planet[data-pos="0"] { width: 66vw; height: 66vw; }
+    .planet[data-pos="1"] { transform: translate(calc(-50% + 39vw), -50%); }
+    .planet[data-pos="-1"] { transform: translate(calc(-50% - 39vw), -50%); }
+  }
+</style>
+
+<script>
+  const stage = document.getElementById('orbit-stage');
+  const planets = [...stage.querySelectorAll('.planet')];
+  const dotsBox = document.getElementById('orbit-dots');
+  const hint = document.getElementById('orbit-hint');
+  const count = planets.length;
+  let current = 0;
+
+  planets.forEach(() => dotsBox.appendChild(document.createElement('span')));
+  const dots = [...dotsBox.children];
+
+  function render() {
+    planets.forEach((planet, i) => {
+      let offset = i - current;
+      if (offset > count / 2) offset -= count;
+      if (offset < -count / 2) offset += count;
+      planet.dataset.pos = String(Math.abs(offset) > 1 ? 2 : offset);
+      planet.setAttribute(
+        'aria-label',
+        offset === 0
+          ? `Go to the ${planet.dataset.label} page`
+          : `Slide to ${planet.dataset.label}`,
+      );
+      planet.tabIndex = Math.abs(offset) > 1 ? -1 : 0;
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('on', i === current));
+    hint.textContent =
+      `${planets[current].dataset.label} — tap the square to open it, ` +
+      'or tap a small circle to slide.';
+  }
+
+  function goTo(index) {
+    current = ((index % count) + count) % count;
+    render();
+  }
+
+  // Clicking a small circle slides it to the middle, where it becomes
+  // the large circle. Clicking the center square follows its link.
+  planets.forEach((planet, i) => {
+    planet.addEventListener('click', (event) => {
+      if (i !== current) {
+        event.preventDefault();
+        goTo(i);
+      }
+    });
+  });
+
+  document.getElementById('orbit-prev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('orbit-next').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') goTo(current - 1);
+    if (event.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  let startX = null;
+  stage.addEventListener('pointerdown', (event) => { startX = event.clientX; });
+  stage.addEventListener('pointerup', (event) => {
+    if (startX === null) return;
+    const dx = event.clientX - startX;
+    if (dx < -40) goTo(current + 1);
+    if (dx > 40) goTo(current - 1);
+    startX = null;
+  });
+
+  render();
+</script>

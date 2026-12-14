@@ -1,0 +1,131 @@
+/* Stellar Loop — palette pulled from the colors on @stellarloop:
+   deep purple, violet, magenta-pink, crochet orange, amber, and cream,
+   with small teal/lavender accents (the iridescent pouch, constellation
+   linings). Background is a dreamy blurred field of those colors. */
+
+:root {
+  --plum: #2a0a4a;
+  --violet: #7b2ff7;
+  --magenta: #c9184a;
+  --pink: #ff4fa3;
+  --orange: #fb5607;
+  --amber: #ff9e00;
+  --cream: #ffe8d6;
+  --ink: #2b1032;
+  /* Placeholder display font — swap when Liz picks the real one. */
+  --font-display: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  color: #fff;
+  min-height: 100svh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(60rem 34rem at 12% -10%, rgba(123, 47, 247, 0.85), transparent 65%),
+    radial-gradient(52rem 30rem at 92% 4%, rgba(201, 24, 74, 0.75), transparent 65%),
+    radial-gradient(56rem 36rem at 50% 58%, rgba(251, 86, 7, 0.8), transparent 68%),
+    radial-gradient(44rem 28rem at 8% 96%, rgba(255, 79, 163, 0.8), transparent 65%),
+    radial-gradient(48rem 30rem at 96% 100%, rgba(255, 158, 0, 0.75), transparent 65%),
+    linear-gradient(180deg, var(--plum) 0%, #5a189a 30%, #c9184a 58%, var(--orange) 82%, #ff9e7d 100%);
+  background-attachment: fixed;
+}
+
+/* Extra soft splotches drifting over the base gradient. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12vmax;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(26rem 18rem at 22% 30%, rgba(255, 214, 165, 0.55), transparent 70%),
+    radial-gradient(24rem 16rem at 80% 42%, rgba(199, 125, 255, 0.5), transparent 70%),
+    radial-gradient(28rem 18rem at 62% 88%, rgba(255, 232, 214, 0.45), transparent 70%);
+  filter: blur(38px);
+}
+
+main, header.site, footer.site { position: relative; z-index: 1; }
+
+header.site {
+  text-align: center;
+  padding: 1.6rem 1rem 0.4rem;
+}
+
+header.site .brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 22px rgba(42, 10, 74, 0.55);
+}
+
+header.site .brand a { color: inherit; text-decoration: none; }
+
+header.site .tagline {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.85rem, 2.4vw, 1rem);
+  text-shadow: 0 1px 12px rgba(42, 10, 74, 0.6);
+}
+
+nav.plain {
+  display: flex;
+  gap: 1.4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0.9rem 1rem 1.6rem;
+}
+
+nav.plain a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  text-shadow: 0 1px 10px rgba(42, 10, 74, 0.6);
+}
+
+nav.plain a:hover, nav.plain a:focus-visible { text-decoration: underline; }
+
+footer.site {
+  text-align: center;
+  padding: 1rem 1rem 2rem;
+  font-size: 0.85rem;
+  text-shadow: 0 1px 10px rgba(42, 10, 74, 0.6);
+}
+
+footer.site a { color: #fff; }
+
+/* Simple content pages (Shop / Events / Archive / About placeholders). */
+.page-card {
+  max-width: 44rem;
+  margin: 2rem auto 3rem;
+  padding: 2rem;
+  border-radius: 1.4rem;
+  background: rgba(255, 248, 240, 0.92);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(42, 10, 74, 0.35);
+}
+
+.page-card h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

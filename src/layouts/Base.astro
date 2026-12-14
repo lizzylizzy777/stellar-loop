@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import { pages } from '../data/pages.js';
+
+const { title = 'Stellar Loop', description = '100% handmade crochet apparel & accessories' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site">
+      <p class="brand"><a href="/">Stellar Loop</a></p>
+      <p class="tagline">100% handmade crochet apparel &amp; accessories</p>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <nav class="plain" aria-label="Site pages">
+      {pages.map((page) => <a href={page.href}>{page.label}</a>)}
+    </nav>
+    <footer class="site">
+      <p>Stellar Loop · <a href="https://www.instagram.com/stellarloop">@stellarloop</a></p>
+    </footer>
+  </body>
+</html>
