@@ -116,13 +116,34 @@ import { pages } from '../data/pages.js';
     transform: translate(calc(-50% - 43vw), -50%) translateZ(-520px) rotateY(-30deg);
   }
 
-  /* Hovering a side planet nudges it toward the center and turns it
-     more face-on, as if about to slide into the middle. */
-  .planet[data-pos="1"]:hover, .planet[data-pos="1"]:focus-visible {
-    transform: translate(calc(-50% + 40vw), -50%) translateZ(-300px) rotateY(19deg);
+  /* Hovering a side planet rotates the whole invisible tray a
+     little toward it: the hovered planet slides in and grows, the
+     center planet drifts the other way and shrinks, and the far
+     planet recedes — as if all three sit on a spinning circular
+     tray (Liz, 2026-12-14). */
+  .stage:has(.planet[data-pos="1"]:hover) .planet[data-pos="1"],
+  .stage:has(.planet[data-pos="1"]:focus-visible) .planet[data-pos="1"] {
+    transform: translate(calc(-50% + 34vw), -50%) translateZ(-260px) rotateY(18deg);
   }
-  .planet[data-pos="-1"]:hover, .planet[data-pos="-1"]:focus-visible {
-    transform: translate(calc(-50% - 40vw), -50%) translateZ(-300px) rotateY(-19deg);
+  .stage:has(.planet[data-pos="1"]:hover) .planet[data-pos="0"],
+  .stage:has(.planet[data-pos="1"]:focus-visible) .planet[data-pos="0"] {
+    transform: translate(calc(-50% - 13vw), -50%) translateZ(-200px) rotateY(-13deg);
+  }
+  .stage:has(.planet[data-pos="1"]:hover) .planet[data-pos="-1"],
+  .stage:has(.planet[data-pos="1"]:focus-visible) .planet[data-pos="-1"] {
+    transform: translate(calc(-50% - 48vw), -50%) translateZ(-720px) rotateY(-40deg);
+  }
+  .stage:has(.planet[data-pos="-1"]:hover) .planet[data-pos="-1"],
+  .stage:has(.planet[data-pos="-1"]:focus-visible) .planet[data-pos="-1"] {
+    transform: translate(calc(-50% - 34vw), -50%) translateZ(-260px) rotateY(-18deg);
+  }
+  .stage:has(.planet[data-pos="-1"]:hover) .planet[data-pos="0"],
+  .stage:has(.planet[data-pos="-1"]:focus-visible) .planet[data-pos="0"] {
+    transform: translate(calc(-50% + 13vw), -50%) translateZ(-200px) rotateY(13deg);
+  }
+  .stage:has(.planet[data-pos="-1"]:hover) .planet[data-pos="1"],
+  .stage:has(.planet[data-pos="-1"]:focus-visible) .planet[data-pos="1"] {
+    transform: translate(calc(-50% + 48vw), -50%) translateZ(-720px) rotateY(40deg);
   }
 
   @media (max-width: 760px) {
@@ -130,11 +151,17 @@ import { pages } from '../data/pages.js';
     .planet { width: 64vw; height: 64vw; }
     .planet[data-pos="1"] { transform: translate(calc(-50% + 73vw), -50%) translateZ(-520px) rotateY(38deg); }
     .planet[data-pos="-1"] { transform: translate(calc(-50% - 73vw), -50%) translateZ(-520px) rotateY(-38deg); }
-    .planet[data-pos="1"]:hover, .planet[data-pos="1"]:focus-visible {
-      transform: translate(calc(-50% + 64vw), -50%) translateZ(-320px) rotateY(26deg);
+    .stage:has(.planet[data-pos="1"]:hover) .planet[data-pos="1"] {
+      transform: translate(calc(-50% + 56vw), -50%) translateZ(-280px) rotateY(24deg);
     }
-    .planet[data-pos="-1"]:hover, .planet[data-pos="-1"]:focus-visible {
-      transform: translate(calc(-50% - 64vw), -50%) translateZ(-320px) rotateY(-26deg);
+    .stage:has(.planet[data-pos="1"]:hover) .planet[data-pos="0"] {
+      transform: translate(calc(-50% - 20vw), -50%) translateZ(-220px) rotateY(-16deg);
+    }
+    .stage:has(.planet[data-pos="-1"]:hover) .planet[data-pos="-1"] {
+      transform: translate(calc(-50% - 56vw), -50%) translateZ(-280px) rotateY(-24deg);
+    }
+    .stage:has(.planet[data-pos="-1"]:hover) .planet[data-pos="0"] {
+      transform: translate(calc(-50% + 20vw), -50%) translateZ(-220px) rotateY(16deg);
     }
   }
 </style>
