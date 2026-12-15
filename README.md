@@ -4,6 +4,9 @@ Website for Stellar Loop (@stellarloop) — 100% handmade crochet apparel
 and accessories. An online shop with a portfolio feel: Shop, Events,
 Archive, About.
 
+Live at https://stellar-loop-6zr.pages.dev/ — Cloudflare Pages deploys
+automatically from the `main` branch of lizzylizzy777/stellar-loop.
+
 Home page: a dreamy blurred background in the oranges, purples, pinks,
 and cream from the Instagram page. Four blurry color-splotch circles sit
 in a straight horizontal line like planets in orbit — the current page is

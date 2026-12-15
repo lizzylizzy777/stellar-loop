@@ -8,10 +8,9 @@ export const pages = [
     href: '/shop',
     image: null,
     alt: 'Placeholder for a Stellar Loop crochet piece for sale',
-    // Blurry splotch colors for this planet (slightly different from the
-    // background, but in the same family as the Instagram palette).
-    splotch: ['#2ec4b6', '#c77dff', '#ffe8d6'],
-    photo: ['#fff7ed', '#ffd6a5', '#ff8fab'],
+    // Iridescent chrome tints for this planet's disc and placeholder.
+    splotch: ['#a5f3fc', '#ddd6fe', '#fbcfe8'],
+    photo: ['#f8fafc', '#dbeafe', '#fbcfe8'],
   },
   {
     slug: 'events',
@@ -19,8 +18,8 @@ export const pages = [
     href: '/events',
     image: null,
     alt: 'Placeholder for Stellar Loop at a market or event',
-    splotch: ['#ff9e00', '#ff4fa3', '#7b2ff7'],
-    photo: ['#fff0f6', '#ffc2dd', '#cdb4ff'],
+    splotch: ['#fde68a', '#fbcfe8', '#c4b5fd'],
+    photo: ['#fffbeb', '#fbcfe8', '#ddd6fe'],
   },
   {
     slug: 'archive',
@@ -28,8 +27,8 @@ export const pages = [
     href: '/archive',
     image: null,
     alt: 'Placeholder for a past Stellar Loop crochet collection',
-    splotch: ['#4361ee', '#c77dff', '#ff9eb5'],
-    photo: ['#eef2ff', '#c7ccff', '#ffb3c6'],
+    splotch: ['#bfdbfe', '#c4b5fd', '#f9a8d4'],
+    photo: ['#eff6ff', '#ddd6fe', '#fbcfe8'],
   },
   {
     slug: 'about',
@@ -37,7 +36,7 @@ export const pages = [
     href: '/about',
     image: null,
     alt: 'Placeholder portrait of Liz, maker of Stellar Loop',
-    splotch: ['#ffd60a', '#fb5607', '#9d4edd'],
-    photo: ['#fff8e6', '#ffe29a', '#ff9e7d'],
+    splotch: ['#fde68a', '#fda4af', '#99f6e4'],
+    photo: ['#fffbeb', '#fed7aa', '#ccfbf1'],
   },
 ];

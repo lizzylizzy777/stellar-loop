@@ -62,7 +62,7 @@ import { pages } from '../data/pages.js';
 
   .arcs path {
     fill: none;
-    stroke: rgba(255, 255, 255, 0.55);
+    stroke: rgba(95, 104, 120, 0.45);
     stroke-width: 3;
     stroke-linecap: round;
   }
@@ -78,9 +78,9 @@ import { pages } from '../data/pages.js';
     -webkit-tap-highlight-color: transparent;
   }
 
-  .planet:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 50%; }
+  .planet:focus-visible { outline: 3px solid #6b7280; outline-offset: 6px; border-radius: 50%; }
 
-  /* Blurry abstract color splotch, half opacity, behind the square. */
+  /* Blurry iridescent chrome disc, half opacity, behind the square. */
   .splotch {
     position: absolute;
     inset: 0;
@@ -105,11 +105,11 @@ import { pages } from '../data/pages.js';
     transform: translate(-50%, -50%);
     padding: clamp(3px, 1.7cqw, 8px);
     background: linear-gradient(135deg,
-      #f8fafc 0%, #cbd5e1 18%, #fbcfe8 34%, #a5f3fc 50%,
-      #ddd6fe 66%, #e2e8f0 82%, #f8fafc 100%);
+      #ffffff 0%, #aeb8c6 16%, #f6c9dd 32%, #b8ecf5 48%,
+      #d8ccff 64%, #8f9aac 82%, #ffffff 100%);
     background-size: 220% 220%;
     animation: holo 7s ease-in-out infinite alternate;
-    box-shadow: 0 22px 48px rgba(42, 10, 74, 0.38);
+    box-shadow: 0 22px 48px rgba(100, 110, 130, 0.38), inset 0 1px 0 rgba(255,255,255,0.9);
     transition: opacity 0.5s ease, transform 0.6s ease, filter 0.6s ease;
   }
 
@@ -212,23 +212,24 @@ import { pages } from '../data/pages.js';
     font: inherit;
     font-weight: 700;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.92);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(221,226,234,0.9));
+    border: 1px solid rgba(255, 255, 255, 0.95);
     color: var(--ink);
-    box-shadow: 0 10px 26px rgba(42, 10, 74, 0.3);
+    box-shadow: 0 10px 26px rgba(100, 110, 130, 0.3);
   }
 
   .dots { display: flex; gap: 0.45rem; }
   .dots span {
     width: 9px; height: 9px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(95, 104, 120, 0.35);
   }
-  .dots span.on { background: #fff; }
+  .dots span.on { background: #4c4f59; }
 
   .hint {
     text-align: center;
     margin: 0.7rem 1rem 0;
     font-size: 0.88rem;
-    text-shadow: 0 1px 10px rgba(42, 10, 74, 0.6);
+    color: var(--ink-soft);
   }
 
   @media (max-width: 640px) {
