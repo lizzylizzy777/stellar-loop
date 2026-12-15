@@ -5,7 +5,7 @@
 export const pages = [
   {
     slug: 'shop',
-    label: 'Shop',
+    label: 'Shop All',
     href: '/shop',
     image: '/images/shop.svg',
     alt: 'Model wearing a pink, orange, and grey crochet mini dress',
