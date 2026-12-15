@@ -87,7 +87,7 @@ import { pages } from '../data/pages.js';
     transform: translateY(-50%);
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(18px, 10cqw, 46px);
+    font-size: clamp(14px, 7cqw, 32px);
     letter-spacing: 0.02em;
     text-transform: uppercase;
     color: var(--purple);
@@ -130,9 +130,11 @@ import { pages } from '../data/pages.js';
     transform: translate(-50%, -50%) translateZ(-1600px) rotateY(90deg);
   }
 
-  .planet[data-label="Custom Order"] .label,
-  .planet[data-label="Shop All"] .label {
-    font-size: clamp(14px, 7cqw, 32px);
+  /* All labels the same size; CUSTOM ORDER stacks on two lines. */
+  .planet[data-label="Custom Order"] .label {
+    white-space: normal;
+    width: 3.4em;
+    line-height: 1.08;
   }
 
   .planet[data-pos="1"] {
