@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { pages } from '../data/pages.js';
 
-const { title = 'Stellar Loop', description = '100% handmade crochet apparel & accessories' } = Astro.props;
+const { title = 'Stellar Loop', description = '100% handmade crochet apparel & accessories', bare = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -12,6 +12,9 @@ const { title = 'Stellar Loop', description = '100% handmade crochet apparel & a
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Square+Peg&family=Shrikhand&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header class="site">
@@ -21,11 +24,15 @@ const { title = 'Stellar Loop', description = '100% handmade crochet apparel & a
     <main>
       <slot />
     </main>
-    <nav class="plain" aria-label="Site pages">
-      {pages.map((page) => <a href={page.href}>{page.label}</a>)}
-    </nav>
-    <footer class="site">
-      <p>Stellar Loop · <a href="https://www.instagram.com/stellarloop">@stellarloop</a></p>
-    </footer>
+    {!bare && (
+      <>
+        <nav class="plain" aria-label="Site pages">
+          {pages.map((page) => <a href={page.href}>{page.label}</a>)}
+        </nav>
+        <footer class="site">
+          <p>Stellar Loop · <a href="https://www.instagram.com/stellarloop">@stellarloop</a></p>
+        </footer>
+      </>
+    )}
   </body>
 </html>

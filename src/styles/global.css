@@ -12,7 +12,9 @@
   --ink: #26282f;
   --ink-soft: #4c4f59;
   /* Placeholder display font — swap when Liz picks the real one. */
-  --font-display: "Bradley Hand", "Segoe Script", "Comic Sans MS", cursive;
+  --font-display: "Shrikhand", Georgia, serif;
+  --font-script: "Square Peg", cursive;
+  --purple: #c65df0;
   --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -26,8 +28,8 @@ body {
   min-height: 100svh;
   overflow-x: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(244, 246, 250, 0.08) 42%, rgba(255, 255, 255, 0.20)),
-    url('/images/iridescent-chrome.svg') center / cover no-repeat;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.10)),
+    url('/images/peach-chrome.svg') center / cover no-repeat;
   background-attachment: fixed;
 }
 
@@ -50,33 +52,27 @@ main, header.site, footer.site { position: relative; z-index: 1; }
 
 header.site {
   text-align: center;
-  padding: 1.6rem 1rem 0.4rem;
+  padding: 1.4rem 1rem 0.2rem;
 }
 
 header.site .brand {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2rem, 6vw, 3.4rem);
-  letter-spacing: 0.14em;
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  /* Liquid-chrome lettering. */
-  background: linear-gradient(180deg, #f4f6f9 0%, #aeb8c6 38%, #5f6878 52%, #d7dde6 64%, #8f9aac 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9)) drop-shadow(0 10px 22px rgba(100, 110, 130, 0.35));
+  color: var(--purple);
 }
 
 header.site .brand a { color: inherit; text-decoration: none; }
 
 header.site .tagline {
-  margin: 0.35rem 0 0;
-  font-size: clamp(0.85rem, 2.4vw, 1rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+  margin: -0.15rem 0 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  color: #d06be8;
 }
 
 nav.plain {
@@ -124,7 +120,8 @@ footer.site a { color: var(--ink); }
 .page-card h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: 0.1em;
+  color: var(--purple);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-top: 0;
 }
