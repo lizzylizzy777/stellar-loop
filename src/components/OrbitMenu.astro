@@ -109,6 +109,31 @@ import { pages } from '../data/pages.js';
     cursor: pointer;
   }
 
+  /* Far side of the tray: smaller, turned more edge-on, peeking out
+     beyond the near side circles. The back planet hides behind the
+     center until the tray rotates it around. */
+  .planet[data-pos="2"], .planet[data-pos="-2"] {
+    z-index: 1;
+    opacity: 0.9;
+    cursor: pointer;
+  }
+  .planet[data-pos="2"] {
+    transform: translate(calc(-50% + 62vw), -50%) translateZ(-1230px) rotateY(55deg);
+  }
+  .planet[data-pos="-2"] {
+    transform: translate(calc(-50% - 62vw), -50%) translateZ(-1230px) rotateY(-55deg);
+  }
+  .planet[data-pos="3"], .planet[data-pos="-3"] {
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) translateZ(-1600px) rotateY(90deg);
+  }
+
+  .planet[data-label="Custom Order"] .label {
+    font-size: clamp(14px, 7cqw, 32px);
+  }
+
   .planet[data-pos="1"] {
     transform: translate(calc(-50% + 43vw), -50%) translateZ(-520px) rotateY(30deg);
   }
@@ -150,6 +175,8 @@ import { pages } from '../data/pages.js';
     .stage { height: calc(100svh - 10rem); min-height: 380px; }
     .planet { width: 64vw; height: 64vw; }
     .planet[data-pos="1"] { transform: translate(calc(-50% + 73vw), -50%) translateZ(-520px) rotateY(38deg); }
+    .planet[data-pos="2"] { transform: translate(calc(-50% + 92vw), -50%) translateZ(-1230px) rotateY(55deg); }
+    .planet[data-pos="-2"] { transform: translate(calc(-50% - 92vw), -50%) translateZ(-1230px) rotateY(-55deg); }
     .planet[data-pos="-1"] { transform: translate(calc(-50% - 73vw), -50%) translateZ(-520px) rotateY(-38deg); }
     .stage:has(.planet[data-pos="1"]:hover) .planet[data-pos="1"] {
       transform: translate(calc(-50% + 56vw), -50%) translateZ(-280px) rotateY(24deg);
