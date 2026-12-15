@@ -31,10 +31,7 @@ import { pages } from '../data/pages.js';
     ))}
   </div>
 
-  <div class="controls">
-    <button type="button" id="orbit-prev" aria-label="Previous page">← Slide</button>
-    <div class="dots" id="orbit-dots" aria-hidden="true"></div>
-    <button type="button" id="orbit-next" aria-label="Next page">Slide →</button>
+    <button type="button" id="orbit-next" aria-label="Next page">→</button>
   </div>
   <p class="hint" id="orbit-hint" aria-live="polite"></p>
 </section>
@@ -47,6 +44,10 @@ import { pages } from '../data/pages.js';
     height: min(68svh, 620px);
     min-height: 380px;
     touch-action: pan-y;
+    /* 3D carousel: side planets turn in perspective like panels on a
+       rotating ring, center planet faces you straight on. */
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
   }
 
   .arcs {
@@ -74,11 +75,24 @@ import { pages } from '../data/pages.js';
     display: block;
     container-type: inline-size;
     text-decoration: none;
-    transition: transform 0.6s ease, width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+    transition: transform 0.7s cubic-bezier(0.22, 0.9, 0.28, 1), width 0.7s ease, height 0.7s ease, opacity 0.6s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
     -webkit-tap-highlight-color: transparent;
   }
 
   .planet:focus-visible { outline: 3px solid #6b7280; outline-offset: 6px; border-radius: 50%; }
+
+  /* Side planets are the only controls: hovering one nudges it toward
+     the center and turns it a little more face-on, as if it is about
+     to slide into the middle when clicked. */
+  .planet[data-pos="1"], .planet[data-pos="-1"] { cursor: pointer; }
+  .planet[data-pos="1"]:hover, .planet[data-pos="1"]:focus-visible {
+    transform: translate(calc(-50% + min(35.5vw, 505px)), -50%) translateZ(-190px) rotateY(27deg);
+  }
+  .planet[data-pos="-1"]:hover, .planet[data-pos="-1"]:focus-visible {
+    transform: translate(calc(-50% - min(35.5vw, 505px)), -50%) translateZ(-190px) rotateY(-27deg);
+  }
 
   /* Blurry iridescent chrome disc, half opacity, behind the square. */
   .splotch {
@@ -160,20 +174,26 @@ import { pages } from '../data/pages.js';
   .planet[data-pos="0"] {
     width: min(56vmin, 520px);
     height: min(56vmin, 520px);
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%) translateZ(0) rotateY(0deg);
     z-index: 3;
     opacity: 1;
   }
 
   .planet[data-pos="1"], .planet[data-pos="-1"] {
-    width: clamp(78px, 15vmin, 132px);
-    height: clamp(78px, 15vmin, 132px);
+    width: clamp(110px, 24vmin, 210px);
+    height: clamp(110px, 24vmin, 210px);
     z-index: 2;
     opacity: 0.95;
   }
 
-  .planet[data-pos="1"] { transform: translate(calc(-50% + min(40vw, 560px)), -50%); }
-  .planet[data-pos="-1"] { transform: translate(calc(-50% - min(40vw, 560px)), -50%); }
+  /* Side planets recede and turn: inner edge toward you, outer edge
+     away, like the panels in Liz's 3D carousel reference. */
+  .planet[data-pos="1"] {
+    transform: translate(calc(-50% + min(38vw, 540px)), -50%) translateZ(-280px) rotateY(40deg);
+  }
+  .planet[data-pos="-1"] {
+    transform: translate(calc(-50% - min(38vw, 540px)), -50%) translateZ(-280px) rotateY(-40deg);
+  }
 
   /* Side planets still show their square and title, just slightly
      more out of focus than the sharp center circle. */
@@ -192,38 +212,11 @@ import { pages } from '../data/pages.js';
   .planet[data-pos="2"] {
     width: 84px;
     height: 84px;
-    transform: translate(-50%, -50%) scale(0.6);
+    transform: translate(-50%, -50%) translateZ(-460px) rotateY(55deg) scale(0.6);
     z-index: 1;
     opacity: 0;
     pointer-events: none;
   }
-
-  .controls {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .controls button {
-    border: 0;
-    border-radius: 999px;
-    padding: 0.55rem 1.2rem;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(221,226,234,0.9));
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    color: var(--ink);
-    box-shadow: 0 10px 26px rgba(100, 110, 130, 0.3);
-  }
-
-  .dots { display: flex; gap: 0.45rem; }
-  .dots span {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: rgba(95, 104, 120, 0.35);
-  }
-  .dots span.on { background: #4c4f59; }
 
   .hint {
     text-align: center;
@@ -235,21 +228,23 @@ import { pages } from '../data/pages.js';
   @media (max-width: 640px) {
     .stage { height: 58svh; min-height: 340px; }
     .planet[data-pos="0"] { width: 66vw; height: 66vw; }
-    .planet[data-pos="1"] { transform: translate(calc(-50% + 39vw), -50%); }
-    .planet[data-pos="-1"] { transform: translate(calc(-50% - 39vw), -50%); }
+    .planet[data-pos="1"] { transform: translate(calc(-50% + 40vw), -50%) translateZ(-240px) rotateY(44deg); }
+    .planet[data-pos="-1"] { transform: translate(calc(-50% - 40vw), -50%) translateZ(-240px) rotateY(-44deg); }
+    .planet[data-pos="1"]:hover, .planet[data-pos="1"]:focus-visible {
+      transform: translate(calc(-50% + 37vw), -50%) translateZ(-170px) rotateY(30deg);
+    }
+    .planet[data-pos="-1"]:hover, .planet[data-pos="-1"]:focus-visible {
+      transform: translate(calc(-50% - 37vw), -50%) translateZ(-170px) rotateY(-30deg);
+    }
   }
 </style>
 
 <script>
   const stage = document.getElementById('orbit-stage');
   const planets = [...stage.querySelectorAll('.planet')];
-  const dotsBox = document.getElementById('orbit-dots');
   const hint = document.getElementById('orbit-hint');
   const count = planets.length;
   let current = 0;
-
-  planets.forEach(() => dotsBox.appendChild(document.createElement('span')));
-  const dots = [...dotsBox.children];
 
   function render() {
     planets.forEach((planet, i) => {
@@ -265,10 +260,9 @@ import { pages } from '../data/pages.js';
       );
       planet.tabIndex = Math.abs(offset) > 1 ? -1 : 0;
     });
-    dots.forEach((dot, i) => dot.classList.toggle('on', i === current));
     hint.textContent =
-      `${planets[current].dataset.label} — tap the square to open it, ` +
-      'or tap a small circle to slide.';
+      `${planets[current].dataset.label} — click the square to open it, ` +
+      'or click a side circle to slide to it.';
   }
 
   function goTo(index) {
@@ -286,9 +280,6 @@ import { pages } from '../data/pages.js';
       }
     });
   });
-
-  document.getElementById('orbit-prev').addEventListener('click', () => goTo(current - 1));
-  document.getElementById('orbit-next').addEventListener('click', () => goTo(current + 1));
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft') goTo(current - 1);
